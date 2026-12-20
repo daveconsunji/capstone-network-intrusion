@@ -1,0 +1,5 @@
+model,operating_FA,attack_prevalence,attack_capture(macro),alerts_per_day,false_alarms_per_day,real_alerts_per_day,precision,missed_attacks_per_day,analyst_hours_per_day
+Random Forest,1.0%,0.1%,0.875,11564,10689,875,0.076,125,963.7
+Random Forest,1.0%,1.0%,0.875,19343,10593,8751,0.452,1249,1611.9
+Random Forest,0.1%,0.1%,0.804,2036,1232,804,0.395,196,169.6
+Random Forest,0.1%,1.0%,0.804,9259,1221,8038,0.868,1962,771.6

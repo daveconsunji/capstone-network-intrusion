@@ -1,0 +1,29 @@
+,,0
+IPv,LLC,1.0
+Number,Weight,0.9996
+Std,Radius,0.9991
+syn_count,syn_ack_ratio,0.999
+IAT,Weight,0.9987
+IAT,Number,0.9976
+Covariance,len_range,0.9949
+Radius,len_range,0.9919
+Radius,Covariance,0.9915
+Tot sum,AVG,0.9907
+Std,len_range,0.9878
+Std,Covariance,0.9872
+rst_count,rst_fin_count,0.9863
+fin_flag_number,ack_count,0.9861
+AVG,Tot size,0.9854
+AVG,Magnitue,0.9811
+Tot sum,Tot size,0.9761
+fin_flag_number,rst_flag_number,0.9755
+Magnitue,bytes_per_pkt,0.973
+Tot sum,Magnitue,0.9702
+Max,AVG,0.969
+rst_flag_number,fin_count,0.9659
+Tot sum,Max,0.9642
+rst_flag_number,ack_count,0.9621
+Tot size,Magnitue,0.9606
+urg_count,rst_count,0.96
+Max,Tot size,0.9554
+ttl_le64,ttl_65_128,-0.9528

@@ -1,0 +1,3 @@
+variant,macro_recall_baseline,macro_recall_reweighted,worst_family_baseline,worst_family_reweighted,overall_recall_reweighted,false_alarm_test,fam_BruteForce,fam_DDoS,fam_DoS,fam_Mirai,fam_Recon,fam_Spoofing,fam_Web
+with IAT,0.875,0.8827,0.681,0.7476,0.9963,0.0094,0.7476,0.9997,0.9998,0.9996,0.8232,0.8273,0.7814
+without IAT,0.703,0.7143,0.309,0.3975,0.9894,0.0107,0.3975,0.9977,0.9965,0.9943,0.5709,0.6123,0.4309

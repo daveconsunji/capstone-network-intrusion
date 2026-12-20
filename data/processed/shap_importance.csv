@@ -1,0 +1,34 @@
+,0
+IAT,3.1955
+rst_fin_count,1.7887
+flow_duration,0.6431
+Variance,0.5813
+Rate,0.4513
+Header_Length,0.445
+Duration,0.2574
+AVG,0.2473
+Tot size,0.2249
+syn_ack_ratio,0.2238
+Min,0.2038
+Protocol Type,0.1999
+Max,0.1983
+len_cv,0.1805
+len_range,0.1384
+syn_flag_number,0.1297
+fin_count,0.123
+bytes_per_pkt,0.0962
+flag_total,0.0788
+ack_count,0.0752
+HTTPS,0.0694
+HTTP,0.0661
+ack_flag_number,0.0636
+ttl_gt128,0.0389
+UDP,0.0321
+ttl_65_128,0.0275
+TCP,0.0161
+proto_other,0.0126
+ttl_le64,0.0119
+psh_flag_number,0.0094
+rst_flag_number,0.0059
+ICMP,0.0005
+fin_flag_number,0.0

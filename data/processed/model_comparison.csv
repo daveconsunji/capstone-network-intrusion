@@ -1,0 +1,13 @@
+variant,model,roc_auc,pr_auc_attack,recall@1.0%FA,test_FA@1.0%,recall@0.1%FA,test_FA@0.1%
+with IAT,Logistic Regression,0.9952,0.9999,0.9789,0.0101,0.9735,0.0013
+with IAT,Decision Tree,0.9978,0.9999,0.9958,0.0104,,
+with IAT,Random Forest,0.9996,1.0,0.9966,0.0107,0.9949,0.0012
+with IAT,XGBoost,0.9997,1.0,0.9966,0.0101,0.9949,0.0015
+with IAT,Isolation Forest,0.9936,0.9998,0.9535,0.0087,0.7402,0.0011
+with IAT,Neural net (MLP),0.9983,1.0,0.9913,0.0095,0.9883,0.0011
+without IAT,Logistic Regression,0.995,0.9999,0.9767,0.0098,0.9725,0.0011
+without IAT,Decision Tree,0.9944,0.9998,0.9878,0.0102,,
+without IAT,Random Forest,0.9982,1.0,0.9898,0.0103,0.9851,0.0011
+without IAT,XGBoost,0.9988,1.0,0.9922,0.0102,0.9877,0.0015
+without IAT,Isolation Forest,0.994,0.9998,0.969,0.0087,0.8127,0.0012
+without IAT,Neural net (MLP),0.9982,1.0,0.9891,0.0103,0.9854,0.0014

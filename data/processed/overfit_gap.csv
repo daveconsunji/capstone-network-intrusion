@@ -1,0 +1,4 @@
+set,roc_auc,attack_recall,false_alarm,macro_recall,worst_family
+train sample (in-sample),0.9988,0.986,0.0002,0.8812,0.6842
+validation,0.9996,0.9966,0.01,0.8733,0.6632
+test,0.9996,0.9966,0.0107,0.8751,0.6814

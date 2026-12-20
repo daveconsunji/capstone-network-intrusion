@@ -1,0 +1,4 @@
+attribute,groups_used,equalized_odds_gap_FA,equalized_odds_gap_TPR,disparate_impact_FA_ratio(max/min),demographic_parity_gap(flag rate)
+TTL band,3,0.0072,0.173,2.0725,0.6862
+application protocol,3,0.0213,0.0469,5.3057,0.3237
+transport protocol,3,0.0331,0.006,5.8304,0.0311

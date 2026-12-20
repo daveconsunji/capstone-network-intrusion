@@ -1,0 +1,5 @@
+held_out_family,recall_when_unseen,recall_when_trained_on,isolation_forest
+Recon,0.7863,0.8236,0.2441
+Spoofing,0.649,0.8263,0.145
+Web,0.7669,0.7942,0.0434
+BruteForce,0.6688,0.6814,0.0221

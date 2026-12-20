@@ -1,0 +1,11 @@
+setting,group,false_alarm_rate,attack_recall
+single global threshold,ICMP,,1.0
+single global threshold,Other,0.0284,0.9925
+single global threshold,TCP,0.0068,0.9952
+single global threshold,UDP,0.0399,0.9985
+single global threshold,ALL,0.0107,0.9966
+per-protocol thresholds,ICMP,,1.0
+per-protocol thresholds,Other,0.0095,0.9895
+per-protocol thresholds,TCP,0.0101,0.9956
+per-protocol thresholds,UDP,0.0142,0.9976
+per-protocol thresholds,ALL,0.0103,0.9964
