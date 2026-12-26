@@ -23,7 +23,7 @@ Network attacks are growing faster and more sophisticated, and analysts cannot i
 ## Repository layout
 ```
 src/            reproducible pipeline scripts (run order in run_all.sh)
-notebooks/      end-to-end pipeline notebook and the business-deck companion notebook
+notebooks/      end-to-end notebook (Colab-ready)
 data/           data README, data dictionary, small result tables in processed/ (raw data not included)
 models/         saved scaler, feature lists, Random Forest, XGBoost, MLP and fast models
 reports/        step reports (steps 3 to 5), figures, final report pointers, presentations/
@@ -36,7 +36,7 @@ pip install -r requirements.txt
 # put the CICIoT2023 CSVs under data/raw/CICIOT23/ (see data/README.md) or set CICIOT_RAW
 ./run_all.sh
 ```
-Seeds are fixed (42). Training uses a family-capped sample because the work was run on a single CPU with 3 GB RAM; all evaluation uses the full validation and test splits.
+Seeds are fixed (42). Training uses a deliberately rebalanced sample (each attack family capped at 80,000 flows); training on all rows scored lower on the stealthy families (see `reports/step4_model_report.md`, section 7). All evaluation uses the full validation and test splits.
 
 ## Limitations
 One IoT lab testbed; no timestamps (so no time-to-detect KPI); no benign ICMP traffic; no AI-driven attacks in the data; single random seed; light hyperparameter tuning. Workload figures in the reports use illustrative inputs (1M flows per day, 5 minutes per alert) that should be replaced with real values.

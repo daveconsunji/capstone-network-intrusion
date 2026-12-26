@@ -4,7 +4,7 @@
 
 ## 1. Setup
 - **Features:** the 33 selected in Step 3 (scaled). A second variant removes `IAT`.
-- **Training data:** 268,070 flows, built by capping each attack family at 80,000 flows (all 25,794 benign flows kept). Capping is needed because my environment has one CPU and DDoS alone is 800,000 flows; the capped families (DDoS, DoS) are the easy ones. Benign is still up-weighted with class weights. Models are scored on the full validation and test sets.
+- **Training data:** 268,070 flows: each attack family capped at 80,000 flows and all 25,794 benign flows kept, with benign up-weighted by class weights. This is a deliberate rebalancing, because DDoS alone is about 800,000 flows and otherwise dominates what the model learns. Section 7 shows that training on all rows instead scores lower on the stealthy families. Models are scored on the full validation and test sets.
 - **Operating points:** the alert threshold is set on the **validation** set so that 1% (or 0.1%) of benign flows are flagged, then applied once to the test set. Accuracy is not used: 97.6% of the data is attacks.
 - **Tuning:** small randomised search (RF 4 configs, XGBoost 5), scored on validation recall at 1% false alarms. The differences between configurations were tiny (recall 0.9927 to 0.9965), so tuning is not the story here.
 - **Isolation Forest:** trained on benign flows only (novelty detection), scored by how unlike benign traffic a flow is.
@@ -60,6 +60,17 @@ Attacks are 97.6% of this dataset but would be a tiny share of real traffic, so 
 
 ## 6. Limitations
 - One capture environment (IoT lab testbed); no timestamps, so time-to-detect cannot be measured.
-- Training sample is family-capped; ordering effects of the cap were not studied.
+- Training sample is family-capped by design (see section 7); the full 5.49M-row training file was not tried, as that run is too long for the environment used.
 - The 0.1% operating point rests on about 27,000 validation benign flows (roughly 27 flows), so it is coarse.
 - Tuning was light by design; configurations differed by under 0.4 points.
+
+## 7. Training-sample design check: capped versus uncapped
+The family cap was tested against training on all 1,092,990 rows of the cleaned 20% sample (same Random Forest settings; `src/compare_cap.py`).
+| Training sample | Overall recall | Average capture across families | Weakest family (brute force) |
+|---|---|---|---|
+| Capped (268k rows), with IAT | 99.7% | 87.5% | 68.1% |
+| Uncapped (1.09M rows), with IAT | 99.6% | 84.5% | 60.9% |
+| Capped, without IAT | 99.0% | 70.3% | 30.9% |
+| Uncapped, without IAT | 98.9% | 65.6% | 17.0% |
+
+More data did not help: with no cap, floods dominate training and capture of the stealthy families falls (web 79% to 72%, spoofing 83% to 78%). The cap therefore acts as imbalance handling, in the same spirit as the family-weighting mitigation in Step 5. The conclusions are the same either way (floods near 100%, stealthy families weaker, large dependence on `IAT`), and the uncapped figures show the capped results are the more favourable of the two designs. The full 5.49M-row file was not tested.

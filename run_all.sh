@@ -20,3 +20,4 @@ python fairness.py         # Step 5: fairness audit and threshold mitigation
 python robustness_a.py     # Step 5: overfitting gap, held-out families
 python robustness_b.py     # Step 5: held-out families without IAT
 python mitigate_reweight.py  # Step 5: family-aware reweighting
+python compare_cap.py       # Step 4: does the family cap in the training sample matter? (slow)
