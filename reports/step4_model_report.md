@@ -1,5 +1,5 @@
 # Step 4 - Model Implementation and Comparison
-**Task:** binary detection (benign vs attack) on CICIoT2023, six models, evaluated on the untouched official test split (1,170,467 flows).
+**Task:** binary detection (benign vs attack) on CICIoT2023, six models, evaluated on the untouched held-out test split (1,170,467 flows).
 **Reproduce:** `python src/train_fast.py && python src/train_rf.py && python src/train_xgb.py && python src/train_mlp.py && python src/train_ablation.py && python src/evaluate.py && python src/kpi.py`
 
 ## 1. Setup

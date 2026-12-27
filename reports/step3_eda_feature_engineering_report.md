@@ -10,7 +10,8 @@
 | Constant columns dropped | `cwr_flag_number`, `Telnet`, `SMTP`, `IRC` | A column with one value carries no information |
 | Duplicate column dropped | `Srate` (identical to `Rate` in every row) | Redundant |
 | Train sample | Stratified 20% of the 5.49M training rows (1,092,990 rows after de-duplication) | Fits in 3 GB RAM; every class is kept in proportion |
-| Validation/test | Official splits kept intact | Comparable with published work |
+| Validation/test | Provided splits kept intact (the paper defines no train/validation/test split) | Same held-out data for every model; thresholds never tuned on test |
+| Dataset size | The three provided files hold 7,839,673 rows, about 16.8% of the 46.7M rows in the full dataset (paper, Table 3), with the same class mix and feature means within about 2% of the paper's Table 5 | Findings should carry over; absolute counts differ from the paper |
 | Train-test overlap | 0.98% of validation and 0.99% of test rows share a feature vector with the training sample (about 4.9% against the full training file) | No label conflicts found; flagged in a `seen_in_train` column so results can be reported with and without them |
 | Outliers | **Kept** | In flood traffic extreme values are the signal, not errors; tree models are insensitive to them, and `log1p` tames them for linear models and PCA |
 
@@ -40,7 +41,7 @@ PCA on the 33 selected features: 10 components explain 90% of variance, 14 expla
 Top drivers by mean |SHAP|: `IAT` (3.20), `rst_fin_count` (1.79), `flow_duration` (0.64), `Variance`, `Rate`, `Header_Length`. High `rst_fin_count` pushes towards benign; high `Rate` and a high SYN/ACK ratio push towards attack.
 
 ## 7. Warning for Steps 4-5: `IAT` is a likely capture artifact
-`IAT` is the strongest feature by every measure, but its values look like an artifact of how the data was captured, not of behaviour: benign median 0, most attack families around 83 million, and Spoofing, BruteForce and Web around 166 million (a doubling). Real inter-arrival times would not cluster like that.
+`IAT` is the strongest feature by every measure, but its values look like an artifact of how the data was captured, not of behaviour (the dataset paper's own Table 5 shows the same clustering: median about 83.1M, middle half between 83.07M and 83.34M): benign median 0, most attack families around 83 million, and Spoofing, BruteForce and Web around 166 million (a doubling). Real inter-arrival times would not cluster like that.
 Exploratory check (XGBoost, 250k validation rows, threshold 0.5):
 | Model | ROC-AUC | Attack recall | Benign recall |
 |---|---|---|---|

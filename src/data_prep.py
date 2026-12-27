@@ -1,7 +1,7 @@
 """Step 3a - load raw CSVs, clean, and write float32 parquet files.
 
-* Train: stratified 20% sample (by label) of the official training split.
-* Validation / test: used in full (the official splits are kept untouched).
+* Train: stratified 20% sample (by label) of the provided training split.
+* Validation / test: used in full (the provided splits are kept untouched).
 * Cleaning: exact duplicate rows removed inside each split; constant/duplicate columns dropped;
   val/test rows whose feature vector also appears in the training sample are FLAGGED (not removed)
   so that results can be reported with and without them.

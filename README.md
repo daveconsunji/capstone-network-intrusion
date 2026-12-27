@@ -2,7 +2,7 @@
 Machine-learning capstone: an always-on scoring layer that ranks IoT network flows by attack likelihood so analysts review the riskiest ones first.
 
 ## Problem
-Network attacks are growing faster and more sophisticated, and analysts cannot inspect every connection around the clock. We build and audit a classifier (benign vs attack) on the CICIoT2023 benchmark (7.8M flows, 33 attack types), designed as an additional layer of defence, not a replacement for analysts or existing controls.
+Network attacks are growing faster and more sophisticated, and analysts cannot inspect every connection around the clock. We build and audit a classifier (benign vs attack) on a 7.8M-flow sample (about 17%) of the CICIoT2023 dataset (46.7M flows in full, 33 attack types), designed as an additional layer of defence, not a replacement for analysts or existing controls.
 
 ## Headline results (test set, 1.17M flows; alert threshold set on validation for 1% false alarms)
 | Model | ROC-AUC | Overall attack recall | Macro recall over 7 attack families | Macro recall without `IAT` |

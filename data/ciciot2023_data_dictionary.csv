@@ -1,48 +1,48 @@
-feature,group,type,unit,description,allowed_values,mean,pct_zero,pct_outlier_iqr_rule,missing
-flow_duration,Flow timing,Continuous numeric,seconds,Time between first and last packet of the flow,0 to 6.836e+04,5.51,54.2,18.8,0 (none)
-Header_Length,Flow size,Continuous numeric,bytes,Header length of the flow,0 to 9.81e+06,77604.573,16.0,24.1,0 (none)
-Protocol Type,Protocol,Continuous numeric,"IANA protocol number (6=TCP, 17=UDP, 1=ICMP)",IP protocol number of the flow; fractional values arise from averaging across packets,0 to 47,9.079,0.0,3.7,0 (none)
-Duration,Flow timing,Continuous numeric,hops (TTL),"Time-to-live (TTL) of the packets, despite the name",0 to 255,66.384,0.0,26.5,0 (none)
-Rate,Flow rate,Continuous numeric,packets/s,Packet rate of the flow,0 to 8.064e+06,9025.734,2.0,22.0,0 (none)
-Srate,Flow rate,Continuous numeric,packets/s,Rate of outbound packets (identical to Rate in this data),0 to 8.064e+06,9025.734,2.0,22.0,0 (none)
-Drate,Flow rate,Continuous numeric,packets/s,Rate of inbound packets (zero in almost every row),0 to 0.6948,0.0,100.0,0.0,0 (none)
-fin_flag_number,TCP flags,Binary,0/1,FIN flag set,"{0, 1}",0.087,91.3,8.7,0 (none)
-syn_flag_number,TCP flags,Binary,0/1,SYN flag set,"{0, 1}",0.206,79.4,20.6,0 (none)
-rst_flag_number,TCP flags,Binary,0/1,RST flag set,"{0, 1}",0.091,90.9,9.1,0 (none)
-psh_flag_number,TCP flags,Binary,0/1,PSH flag set,"{0, 1}",0.088,91.2,8.8,0 (none)
-ack_flag_number,TCP flags,Binary,0/1,ACK flag set,"{0, 1}",0.124,87.6,12.4,0 (none)
-ece_flag_number,TCP flags,Binary,0/1,ECE flag set,"{0, 1}",0.0,100.0,0.0,0 (none)
-cwr_flag_number,TCP flags,Binary,0/1,CWR flag set (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none)
-ack_count,TCP flag counts,Continuous numeric,count (averaged),Packets with ACK flag in the flow,0 to 4,0.091,87.6,12.4,0 (none)
-syn_count,TCP flag counts,Continuous numeric,count (averaged),Packets with SYN flag in the flow,0 to 7,0.328,70.1,23.8,0 (none)
-fin_count,TCP flag counts,Continuous numeric,count (averaged),Packets with FIN flag in the flow,0 to 24.8,0.099,86.7,13.3,0 (none)
-urg_count,TCP flag counts,Continuous numeric,count (averaged),Packets with URG flag in the flow,0 to 3600,6.334,79.5,20.5,0 (none)
-rst_count,TCP flag counts,Continuous numeric,count (averaged),Packets with RST flag in the flow,0 to 8938,39.317,73.5,22.6,0 (none)
-HTTP,Application protocol,Binary,0/1,HTTP traffic present,"{0, 1}",0.048,95.2,4.8,0 (none)
-HTTPS,Application protocol,Binary,0/1,HTTPS traffic present,"{0, 1}",0.056,94.4,5.6,0 (none)
-DNS,Application protocol,Binary,0/1,DNS traffic present,"{0, 1}",0.0,100.0,0.0,0 (none)
-Telnet,Application protocol,Binary,0/1,Telnet traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none)
-SMTP,Application protocol,Binary,0/1,SMTP traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none)
-SSH,Application protocol,Binary,0/1,SSH traffic present,"{0, 1}",0.0,100.0,0.0,0 (none)
-IRC,Application protocol,Binary,0/1,IRC traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none)
-TCP,Transport/link protocol,Binary,0/1,TCP packets present,"{0, 1}",0.574,42.6,0.0,0 (none)
-UDP,Transport/link protocol,Binary,0/1,UDP packets present,"{0, 1}",0.212,78.8,21.2,0 (none)
-DHCP,Transport/link protocol,Binary,0/1,DHCP traffic present,"{0, 1}",0.0,100.0,0.0,0 (none)
-ARP,Transport/link protocol,Binary,0/1,ARP traffic present,"{0, 1}",0.0,100.0,0.0,0 (none)
-ICMP,Transport/link protocol,Binary,0/1,ICMP packets present,"{0, 1}",0.163,83.7,16.3,0 (none)
-IPv,Transport/link protocol,Binary,0/1,IP layer present (near-constant 1),"{0, 1}",1.0,0.0,0.0,0 (none)
-LLC,Transport/link protocol,Binary,0/1,LLC layer present (near-constant 1),"{0, 1}",1.0,0.0,0.0,0 (none)
-Tot sum,Packet length stats,Continuous numeric,bytes,Sum of packet lengths in the flow,50 to 6.329e+04,1313.251,0.0,30.6,0 (none)
-Min,Packet length stats,Continuous numeric,bytes,Minimum packet length in the flow,42 to 3380,91.879,0.0,28.7,0 (none)
-Max,Packet length stats,Continuous numeric,bytes,Maximum packet length in the flow,42 to 2.323e+04,182.905,0.0,32.0,0 (none)
-AVG,Packet length stats,Continuous numeric,bytes,Average packet length in the flow,42 to 7499,125.079,0.0,30.8,0 (none)
-Std,Packet length stats,Continuous numeric,bytes,Standard deviation of packet length,0 to 7190,33.518,68.0,20.5,0 (none)
-Tot size,Packet length stats,Continuous numeric,bytes,Packet size,42 to 5858,125.213,0.0,30.7,0 (none)
-IAT,Flow timing,Continuous numeric,microseconds (as recorded),Inter-arrival time between packets,0 to 1.676e+08,83212088.607,0.0,6.1,0 (none)
-Number,Flow size,Continuous numeric,packets,Number of packets in the flow window,1 to 15,9.5,0.0,4.3,0 (none)
-Magnitue,Derived statistics,Continuous numeric,bytes,Square root of (avg incoming + avg outgoing packet length); name is misspelled in the source,9.165 to 120.2,13.137,0.0,30.6,0 (none)
-Radius,Derived statistics,Continuous numeric,bytes,Square root of (variance incoming + variance outgoing),0 to 1.017e+04,47.371,68.8,20.7,0 (none)
-Covariance,Derived statistics,Continuous numeric,bytes^2,Covariance of incoming and outgoing packet lengths,0 to 5.929e+07,30891.93,68.8,22.6,0 (none)
-Variance,Derived statistics,Continuous numeric,ratio,Ratio of incoming to outgoing packet-length variance,0 to 1,0.097,68.8,10.5,0 (none)
-Weight,Derived statistics,Continuous numeric,packets^2,Number of incoming packets multiplied by outgoing packets,1 to 244.6,141.552,0.0,4.3,0 (none)
-label,Target,Categorical (34 classes),n/a,"Traffic class: BenignTraffic or one of 33 attack types (DDoS, DoS, Mirai, Recon, Spoofing, Web-based, Brute Force, Malware)",34 values,,,,0 (none)
+feature,group,type,unit,description,allowed_values,mean,pct_zero,pct_outlier_iqr_rule,missing,paper_description,check_vs_paper
+flow_duration,Flow timing,Continuous numeric,not stated in the paper,Time between first and last packet of the flow,0 to 6.836e+04,5.51,54.2,18.8,0 (none),Duration of the packet's flow,matches paper; unit/interpretation added by us
+Header_Length,Flow size,Continuous numeric,not stated in the paper (bytes assumed),Header length of the flow,0 to 9.81e+06,77604.573,16.0,24.1,0 (none),Header Length,matches paper; unit/interpretation added by us
+Protocol Type,Protocol,Continuous numeric,IP protocol number (inferred from the data),"Integer protocol code; values seen are consistent with IP protocol numbers (6 TCP, 17 UDP, 1 ICMP, 47 GRE); averaged over the packet window, so fractional values occur",0 to 47,9.079,0.0,3.7,0 (none),"IP, UDP, TCP, IGMP, ICMP, Unknown (Integers)",matches paper; unit/interpretation added by us
+Duration,Flow timing,Continuous numeric,hops (TTL),"Time-to-live (TTL) of the packets, despite the name",0 to 255,66.384,0.0,26.5,0 (none),Time-to-Live (ttl),matches paper
+Rate,Flow rate,Continuous numeric,not stated in the paper (packets per second assumed),Packet rate of the flow,0 to 8.064e+06,9025.734,2.0,22.0,0 (none),Rate of packet transmission in a flow,matches paper; unit/interpretation added by us
+Srate,Flow rate,Continuous numeric,not stated in the paper (packets per second assumed),Rate of outbound packets (identical to Rate in this data),0 to 8.064e+06,9025.734,2.0,22.0,0 (none),Rate of outbound packets transmission in a flow,matches paper; unit/interpretation added by us
+Drate,Flow rate,Continuous numeric,not stated in the paper (packets per second assumed),Rate of inbound packets (zero in almost every row),0 to 0.6948,0.0,100.0,0.0,0 (none),Rate of inbound packets transmission in a flow,matches paper; unit/interpretation added by us
+fin_flag_number,TCP flags,Binary,0/1,FIN flag set,"{0, 1}",0.087,91.3,8.7,0 (none),Fin flag value,matches paper
+syn_flag_number,TCP flags,Binary,0/1,SYN flag set,"{0, 1}",0.206,79.4,20.6,0 (none),Syn flag value,matches paper
+rst_flag_number,TCP flags,Binary,0/1,RST flag set,"{0, 1}",0.091,90.9,9.1,0 (none),Rst flag value,matches paper
+psh_flag_number,TCP flags,Binary,0/1,PSH flag set,"{0, 1}",0.088,91.2,8.8,0 (none),Psh flag value,matches paper
+ack_flag_number,TCP flags,Binary,0/1,ACK flag set,"{0, 1}",0.124,87.6,12.4,0 (none),Ack flag value,matches paper
+ece_flag_number,TCP flags,Binary,0/1,ECE flag set,"{0, 1}",0.0,100.0,0.0,0 (none),Ece flag value,matches paper
+cwr_flag_number,TCP flags,Binary,0/1,CWR flag set (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none),Cwr flag value,matches paper
+ack_count,TCP flag counts,Continuous numeric,count (averaged),Packets with ACK flag in the flow,0 to 4,0.091,87.6,12.4,0 (none),Number of packets with ack flag set in the same flow,matches paper
+syn_count,TCP flag counts,Continuous numeric,count (averaged),Packets with SYN flag in the flow,0 to 7,0.328,70.1,23.8,0 (none),Number of packets with syn flag set in the same flow,matches paper
+fin_count,TCP flag counts,Continuous numeric,count (averaged),Packets with FIN flag in the flow,0 to 24.8,0.099,86.7,13.3,0 (none),Number of packets with fin flag set in the same flow,matches paper
+urg_count,TCP flag counts,Continuous numeric,count (averaged),Packets with URG flag in the flow,0 to 3600,6.334,79.5,20.5,0 (none),Number of packets with urg flag set in the same flow,matches paper
+rst_count,TCP flag counts,Continuous numeric,count (averaged),Packets with RST flag in the flow,0 to 8938,39.317,73.5,22.6,0 (none),Number of packets with rst flag set in the same flow,matches paper
+HTTP,Application protocol,Binary,0/1,HTTP traffic present,"{0, 1}",0.048,95.2,4.8,0 (none),Indicates if the application layer protocol is HTTP,matches paper
+HTTPS,Application protocol,Binary,0/1,HTTPS traffic present,"{0, 1}",0.056,94.4,5.6,0 (none),Indicates if the application layer protocol is HTTPS,matches paper
+DNS,Application protocol,Binary,0/1,DNS traffic present,"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is DNS,matches paper
+Telnet,Application protocol,Binary,0/1,Telnet traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is Telnet,matches paper
+SMTP,Application protocol,Binary,0/1,SMTP traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is SMTP,matches paper
+SSH,Application protocol,Binary,0/1,SSH traffic present,"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is SSH,matches paper
+IRC,Application protocol,Binary,0/1,IRC traffic present (constant 0 in the sample),"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is IRC,matches paper
+TCP,Transport protocol,Binary,0/1,TCP packets present,"{0, 1}",0.574,42.6,0.0,0 (none),Indicates if the transport layer protocol is TCP,matches paper
+UDP,Transport protocol,Binary,0/1,UDP packets present,"{0, 1}",0.212,78.8,21.2,0 (none),Indicates if the transport layer protocol is UDP,matches paper
+DHCP,Application protocol,Binary,0/1,DHCP traffic present,"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the application layer protocol is DHCP,matches paper
+ARP,Link-layer protocol,Binary,0/1,ARP traffic present,"{0, 1}",0.0,100.0,0.0,0 (none),Indicates if the link layer protocol is ARP,matches paper
+ICMP,Network-layer protocol,Binary,0/1,ICMP packets present,"{0, 1}",0.163,83.7,16.3,0 (none),Indicates if the network layer protocol is ICMP,matches paper
+IPv,Network-layer protocol,Binary,0/1,IP layer present (near-constant 1),"{0, 1}",1.0,0.0,0.0,0 (none),Indicates if the network layer protocol is IP,matches paper
+LLC,Link-layer protocol,Binary,0/1,LLC layer present (near-constant 1),"{0, 1}",1.0,0.0,0.0,0 (none),Indicates if the link layer protocol is LLC,matches paper
+Tot sum,Packet length stats,Continuous numeric,bytes,Sum of packet lengths in the flow,50 to 6.329e+04,1313.251,0.0,30.6,0 (none),Summation of packets lengths in flow,matches paper
+Min,Packet length stats,Continuous numeric,bytes,Minimum packet length in the flow,42 to 3380,91.879,0.0,28.7,0 (none),Minimum packet length in the flow,matches paper
+Max,Packet length stats,Continuous numeric,bytes,Maximum packet length in the flow,42 to 2.323e+04,182.905,0.0,32.0,0 (none),Maximum packet length in the flow,matches paper
+AVG,Packet length stats,Continuous numeric,bytes,Average packet length in the flow,42 to 7499,125.079,0.0,30.8,0 (none),Average packet length in the flow,matches paper
+Std,Packet length stats,Continuous numeric,bytes,Standard deviation of packet length,0 to 7190,33.518,68.0,20.5,0 (none),Standard deviation of packet length in the flow,matches paper
+Tot size,Packet length stats,Continuous numeric,bytes,Packet size,42 to 5858,125.213,0.0,30.7,0 (none),Packet's length,matches paper
+IAT,Flow timing,Continuous numeric,not stated in the paper,"Time difference with the previous packet (paper wording). Values cluster near 83 million and 166 million (see paper Table 5: median 83.1M, 25th-75th percentile 83.07M-83.34M)",0 to 1.676e+08,83212088.607,0.0,6.1,0 (none),The time difference with the previous packet,matches paper; unit/interpretation added by us
+Number,Flow size,Continuous numeric,packets,Number of packets in the flow window,1 to 15,9.5,0.0,4.3,0 (none),The number of packets in the flow,matches paper
+Magnitue,Derived statistics,Continuous numeric,bytes,Square root of (avg incoming + avg outgoing packet length); name is misspelled in the source,9.165 to 120.2,13.137,0.0,30.6,0 (none),"(Average of the lengths of incoming packets in the flow + average of the lengths of outgoing packets in the flow) ^ 0.5 (printed as ""Magnitude"" in Table 4 and ""Magnitue"" in Table 5 and the CSV)",matches paper
+Radius,Derived statistics,Continuous numeric,bytes,Square root of (variance incoming + variance outgoing),0 to 1.017e+04,47.371,68.8,20.7,0 (none),(Variance of the lengths of incoming packets in the flow + variance of the lengths of outgoing packets in the flow) ^ 0.5,matches paper
+Covariance,Derived statistics,Continuous numeric,bytes^2,Covariance of incoming and outgoing packet lengths,0 to 5.929e+07,30891.93,68.8,22.6,0 (none),Covariance of the lengths of incoming and outgoing packets,matches paper
+Variance,Derived statistics,Continuous numeric,ratio,Ratio of incoming to outgoing packet-length variance,0 to 1,0.097,68.8,10.5,0 (none),Variance of the lengths of incoming packets in the flow / variance of the lengths of outgoing packets in the flow,matches paper
+Weight,Derived statistics,Continuous numeric,packets^2,Number of incoming packets multiplied by outgoing packets,1 to 244.6,141.552,0.0,4.3,0 (none),Number of incoming packets x Number of outgoing packets,matches paper
+label,Target,Categorical (34 classes),,"Traffic class: BenignTraffic or one of 33 attack types (DDoS, DoS, Mirai, Recon, Spoofing, Web-based, Brute Force, Malware)",34 values,,,,0 (none),(target column; not in Table 4),target column
